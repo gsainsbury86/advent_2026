@@ -66,10 +66,12 @@ dir_dict = {"^": (-1, 0), ">": (0, 1), "v": (1, 0), "<": (0, -1)}
 dirs = [x for x in dir_dict.values()]
 
 
-def print_grid(G):
+def print_grid(G, padded=False):
     for r, row in enumerate(G):
         str_row = ""
         for c, cell in enumerate(row):
+            if padded:
+                str_row += " "*(padded-len(str(cell)))
             str_row += str(cell)
         print(str_row)
     print(*"\n")
